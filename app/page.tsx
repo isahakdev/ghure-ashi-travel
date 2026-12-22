@@ -5,13 +5,15 @@ import BookingForm, { type Lang } from "../components/BookingForm";
 
 type Theme = "light" | "dark";
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const destinationBase = [
-  { img: "/images/coxs-bazar.svg", price: 8500, rating: "4.9", cat: "sea" },
-  { img: "/images/sajek.svg", price: 6900, rating: "4.8", cat: "hill" },
-  { img: "/images/saint-martin.svg", price: 11200, rating: "4.9", cat: "sea" },
-  { img: "/images/bandarban.svg", price: 9800, rating: "4.7", cat: "hill" },
-  { img: "/images/sreemangal.svg", price: 5400, rating: "4.8", cat: "nature" },
-  { img: "/images/sundarbans.svg", price: 13500, rating: "4.9", cat: "nature" },
+  { img: `${BP}/images/coxs-bazar.svg`, price: 8500, rating: "4.9", cat: "sea" },
+  { img: `${BP}/images/sajek.svg`, price: 6900, rating: "4.8", cat: "hill" },
+  { img: `${BP}/images/saint-martin.svg`, price: 11200, rating: "4.9", cat: "sea" },
+  { img: `${BP}/images/bandarban.svg`, price: 9800, rating: "4.7", cat: "hill" },
+  { img: `${BP}/images/sreemangal.svg`, price: 5400, rating: "4.8", cat: "nature" },
+  { img: `${BP}/images/sundarbans.svg`, price: 13500, rating: "4.9", cat: "nature" },
 ];
 
 const content = {
@@ -238,7 +240,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero" id="top" style={{ backgroundImage: `linear-gradient(100deg,rgba(4,43,42,.88) 0%,rgba(6,63,62,.72) 45%,rgba(11,110,107,.35) 100%),url("${BP}/images/coxs-bazar.svg")` }}>
         <div className="hero-inner">
           <p className="eyebrow">{t.heroEyebrow}</p>
           <h1>{t.heroTitleA}<br />{t.heroTitleB}</h1>

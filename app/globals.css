@@ -39,7 +39,7 @@ p{margin:0}
 .btn-ghost:hover{background:var(--soft-hover)}
 .btn-small{padding:10px 20px}
 .btn-block{width:100%}
-.hero{color:#fff;background:linear-gradient(100deg,rgba(4,43,42,.88) 0%,rgba(6,63,62,.72) 45%,rgba(11,110,107,.35) 100%),url("/images/coxs-bazar.svg") center 62%/cover no-repeat}
+.hero{color:#fff;background:linear-gradient(100deg,rgba(4,43,42,.88) 0%,rgba(6,63,62,.72) 45%,rgba(11,110,107,.35) 100%);background-position:center 62%;background-size:cover;background-repeat:no-repeat}
 .hero-inner{max-width:1180px;margin:auto;padding:clamp(72px,11vw,132px) clamp(18px,5vw,64px)}
 .eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd9a0;font-size:14px;margin-bottom:14px}
 .eyebrow.dark{color:var(--teal)}
