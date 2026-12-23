@@ -41,7 +41,7 @@ const copy = {
   },
 } as const;
 
-export default function BookingForm({ lang = "bn" }: { lang?: Lang }) {
+export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
   const t = copy[lang];
   const [sent, setSent] = useState(false);
   const [name, setName] = useState("");

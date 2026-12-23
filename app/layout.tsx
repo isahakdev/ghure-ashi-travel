@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ঘুরে আসি ট্রাভেলস | বাংলাদেশ ভ্রমণ প্যাকেজ",
+  title: "Ghure Ashi Travels | Bangladesh Travel Packages",
   description:
-    "কক্সবাজার, সাজেক, সেন্টমার্টিন, বান্দরবান, শ্রীমঙ্গল ও সুন্দরবন ভ্রমণের সাশ্রয়ী প্যাকেজ — হোটেল, যাতায়াত ও গাইডসহ।",
+    "Affordable travel packages for Cox's Bazar, Sajek, Saint Martin, Bandarban, Sreemangal and the Sundarbans — with hotel, transport and guide.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

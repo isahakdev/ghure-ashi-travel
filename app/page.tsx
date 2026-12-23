@@ -159,7 +159,7 @@ function num(s: string, lang: Lang) {
 }
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("bn");
+  const [lang, setLang] = useState<Lang>("en");
   const [theme, setTheme] = useState<Theme>("light");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
@@ -167,7 +167,7 @@ export default function Home() {
   const t = content[lang];
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("ghure-lang");
+    const savedLang = localStorage.getItem("ghure-lang-v2");
     const savedTheme = localStorage.getItem("ghure-theme");
     if (savedLang === "en" || savedLang === "bn") setLang(savedLang);
     if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
@@ -177,7 +177,7 @@ export default function Home() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
     localStorage.setItem("ghure-theme", theme);
-    localStorage.setItem("ghure-lang", lang);
+    localStorage.setItem("ghure-lang-v2", lang);
   }, [theme, lang]);
 
   useEffect(() => {
