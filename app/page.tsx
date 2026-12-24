@@ -193,19 +193,35 @@ export default function Home() {
   const [active, setActive] = useState("");
   const t = content[lang];
 
+  const [hydrated, setHydrated] = useState(false);
+
   useEffect(() => {
     const savedLang = localStorage.getItem("ghure-lang-v2");
-    const savedTheme = localStorage.getItem("ghure-theme");
     if (savedLang === "en" || savedLang === "bn") setLang(savedLang);
-    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+    // The inline script in layout.tsx already applied the saved / device
+    // theme before first paint; adopt it instead of flashing light first.
+    const applied = document.documentElement.dataset.theme;
+    if (applied === "dark" || applied === "light") setTheme(applied);
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
     localStorage.setItem("ghure-theme", theme);
     localStorage.setItem("ghure-lang-v2", lang);
-  }, [theme, lang]);
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((m) => m.setAttribute("content", theme === "dark" ? "#050f12" : "#fbfaf7"));
+  }, [theme, lang, hydrated]);
+
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    root.classList.add("theming");
+    window.setTimeout(() => root.classList.remove("theming"), 400);
+    setTheme(theme === "light" ? "dark" : "light");
+  };
 
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
@@ -280,7 +296,7 @@ export default function Home() {
             className="tool-btn icon" type="button"
             aria-label={theme === "light" ? "Dark theme" : "Light theme"}
             aria-pressed={theme === "dark"}
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            onClick={toggleTheme}
           >
             {theme === "light" ? (
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
@@ -308,7 +324,7 @@ export default function Home() {
         )}
       </header>
 
-      <section className="hero" id="top" style={{ backgroundImage: `linear-gradient(100deg,rgba(4,43,42,.88) 0%,rgba(6,63,62,.72) 45%,rgba(11,110,107,.35) 100%),url("${BP}/images/coxs-bazar.svg")` }}>
+      <section className="hero" id="top" style={{ "--hero-img": `url("${BP}/images/coxs-bazar.svg")` } as React.CSSProperties}>
         <div className="hero-inner">
           <p className="eyebrow">{t.heroEyebrow}</p>
           <h1>{t.heroTitleA}<br />{t.heroTitleB}</h1>
