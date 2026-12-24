@@ -81,6 +81,9 @@ const content = {
     footerNav: ["গন্তব্য", "প্যাকেজ", "বুকিং", "জিজ্ঞাসা"],
     copyright: "© ২০২৬ ঘুরে আসি ট্রাভেলস। সর্বস্বত্ব সংরক্ষিত।",
     toTop: "উপরে যান",
+    menu: "মেনু খুলুন", closeMenu: "মেনু বন্ধ করুন",
+    footerExplore: "ঘুরে দেখুন", footerDest: "জনপ্রিয় গন্তব্য", footerContact: "যোগাযোগ",
+    builtBy: "ডিজাইন ও তৈরি করেছেন", portfolio: "পোর্টফোলিও",
   },
   en: {
     brand: "Ghure Ashi", brandAccent: "Travels",
@@ -146,6 +149,9 @@ const content = {
     footerNav: ["Destinations", "Packages", "Booking", "FAQ"],
     copyright: "© 2026 Ghure Ashi Travels. All rights reserved.",
     toTop: "Back to top",
+    menu: "Open menu", closeMenu: "Close menu",
+    footerExplore: "Explore", footerDest: "Popular destinations", footerContact: "Contact",
+    builtBy: "Designed & built by", portfolio: "Portfolio",
   },
 } as const;
 
@@ -164,6 +170,9 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [showTop, setShowTop] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
   const t = content[lang];
 
   useEffect(() => {
@@ -187,9 +196,21 @@ export default function Home() {
       { threshold: 0.12 }
     );
     els.forEach((el) => io.observe(el));
-    const onScroll = () => setShowTop(window.scrollY > 600);
+    const onScroll = () => { setShowTop(window.scrollY > 600); setScrolled(window.scrollY > 8); };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
+    const secIo = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    ["destinations","packages","itinerary","reviews","booking","faq"].forEach((id) => {
+      const el = document.getElementById(id); if (el) secIo.observe(el);
+    });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onResize = () => window.innerWidth > 900 && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => { io.disconnect(); secIo.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
   }, [lang, filter, query]);
 
   const destinations = useMemo(
@@ -216,10 +237,17 @@ export default function Home() {
 
   return (
     <main>
-      <header className="site-header">
-        <a className="logo" href="#top">{t.brand}<span>{t.brandAccent}</span></a>
+      <header className={`site-header${scrolled ? " scrolled" : ""}`}>
+        <a className="logo" href="#top" onClick={() => setMenuOpen(false)} aria-label={`${t.brand} ${t.brandAccent}`}>
+          <span className="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <span className="logo-text">{t.brand}<span>{t.brandAccent}</span></span>
+        </a>
         <nav className="main-nav" aria-label="Main menu">
-          {t.nav.map((n, i) => <a key={n} href={navHrefs[i]}>{n}</a>)}
+          {t.nav.map((n, i) => (
+            <a key={n} href={navHrefs[i]} className={active === navHrefs[i].slice(1) ? "active" : undefined} aria-current={active === navHrefs[i].slice(1) ? "true" : undefined}>{n}</a>
+          ))}
         </nav>
         <div className="header-tools">
           <button
@@ -232,12 +260,29 @@ export default function Home() {
           <button
             className="tool-btn icon" type="button"
             aria-label={theme === "light" ? "Dark theme" : "Light theme"}
+            aria-pressed={theme === "dark"}
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
           >
             {theme === "light" ? "🌙" : "☀️"}
           </button>
           <a className="btn btn-primary btn-small header-book" href="#booking">{t.bookNow}</a>
+          <button
+            className={`hamburger${menuOpen ? " open" : ""}`} type="button"
+            aria-label={menuOpen ? t.closeMenu : t.menu}
+            aria-expanded={menuOpen} aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span /><span /><span />
+          </button>
         </div>
+        {menuOpen && (
+          <nav className="mobile-nav" id="mobile-menu" aria-label="Mobile menu">
+            {t.nav.map((n, i) => (
+              <a key={n} href={navHrefs[i]} className={active === navHrefs[i].slice(1) ? "active" : undefined} onClick={() => setMenuOpen(false)}>{n}</a>
+            ))}
+            <a className="btn btn-primary mobile-book" href="#booking" onClick={() => setMenuOpen(false)}>{t.bookNow}</a>
+          </nav>
+        )}
       </header>
 
       <section className="hero" id="top" style={{ backgroundImage: `linear-gradient(100deg,rgba(4,43,42,.88) 0%,rgba(6,63,62,.72) 45%,rgba(11,110,107,.35) 100%),url("${BP}/images/coxs-bazar.svg")` }}>
@@ -396,15 +441,45 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <p className="logo light">{t.brand}<span>{t.brandAccent}</span></p>
-        <p>{t.footerTag}</p>
-        <nav aria-label="Footer menu">
-          <a href="#destinations">{t.footerNav[0]}</a>
-          <a href="#packages">{t.footerNav[1]}</a>
-          <a href="#booking">{t.footerNav[2]}</a>
-          <a href="#faq">{t.footerNav[3]}</a>
-        </nav>
-        <p className="copyright">{t.copyright}</p>
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <a className="logo light" href="#top">
+              <span className="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              </span>
+              <span className="logo-text">{t.brand}<span>{t.brandAccent}</span></span>
+            </a>
+            <p>{t.footerTag}</p>
+          </div>
+          <nav className="footer-col" aria-label="Footer menu">
+            <h3>{t.footerExplore}</h3>
+            <a href="#destinations">{t.footerNav[0]}</a>
+            <a href="#packages">{t.footerNav[1]}</a>
+            <a href="#itinerary">{t.nav[2]}</a>
+            <a href="#reviews">{t.nav[3]}</a>
+            <a href="#booking">{t.footerNav[2]}</a>
+            <a href="#faq">{t.footerNav[3]}</a>
+          </nav>
+          <nav className="footer-col" aria-label={t.footerDest}>
+            <h3>{t.footerDest}</h3>
+            {t.destinations.map((d) => <a key={d.name} href="#destinations">{d.name}</a>)}
+          </nav>
+          <div className="footer-col">
+            <h3>{t.footerContact}</h3>
+            {t.contact.map((c) => <p key={c}>{c}</p>)}
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p className="copyright">{t.copyright}</p>
+          <p className="credit">
+            {t.builtBy}{" "}
+            <a href="https://isahakdev.github.io/isahak-ali-3d-portfolio/" target="_blank" rel="noreferrer">Isahak Ali</a>
+            {" · "}
+            <a href="https://github.com/isahakdev" target="_blank" rel="noreferrer">GitHub</a>
+            {" · "}
+            <a href="https://isahakdev.github.io/isahak-ali-3d-portfolio/" target="_blank" rel="noreferrer">{t.portfolio}</a>
+          </p>
+        </div>
       </footer>
 
       {showTop && (
