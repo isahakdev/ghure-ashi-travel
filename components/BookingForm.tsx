@@ -50,7 +50,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
   if (sent) {
     return (
       <div className="booking-success" role="status">
-        <div className="success-badge">✓</div>
+        <div className="success-badge"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div>
         <h3>{t.thanks}{name ? `, ${name}` : ""}!</h3>
         <p>{t.sent(t.destinations[placeIdx])}</p>
         <button className="btn btn-ghost" onClick={() => setSent(false)}>
@@ -70,11 +70,11 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
     >
       <label>
         {t.name}
-        <input required placeholder={t.namePh} value={name} onChange={(e) => setName(e.target.value)} />
+        <input required autoComplete="name" placeholder={t.namePh} value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label>
         {t.phone}
-        <input required type="tel" placeholder="01XXXXXXXXX" pattern="[0-9+ -]{11,15}" />
+        <input required type="tel" autoComplete="tel" inputMode="tel" placeholder="01XXXXXXXXX" pattern="[0-9+ -]{11,15}" />
       </label>
       <label>
         {t.destination}
@@ -98,10 +98,10 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
         {t.special}
         <textarea rows={3} placeholder={t.specialPh} />
       </label>
-      <button className="btn btn-primary btn-block" type="submit">
+      <button className="btn btn-primary btn-block" type="submit" aria-describedby="booking-note">
         {t.submit}
       </button>
-      <p className="form-note">{t.note}</p>
+      <p className="form-note" id="booking-note">{t.note}</p>
     </form>
   );
 }

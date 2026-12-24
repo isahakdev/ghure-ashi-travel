@@ -83,7 +83,7 @@ const content = {
     toTop: "উপরে যান",
     menu: "মেনু খুলুন", closeMenu: "মেনু বন্ধ করুন",
     footerExplore: "ঘুরে দেখুন", footerDest: "জনপ্রিয় গন্তব্য", footerContact: "যোগাযোগ",
-    builtBy: "ডিজাইন ও তৈরি করেছেন", portfolio: "পোর্টফোলিও",
+    builtBy: "ডিজাইন ও তৈরি করেছেন", portfolio: "পোর্টফোলিও", skip: "মূল কনটেন্টে যান",
   },
   en: {
     brand: "Ghure Ashi", brandAccent: "Travels",
@@ -151,7 +151,7 @@ const content = {
     toTop: "Back to top",
     menu: "Open menu", closeMenu: "Close menu",
     footerExplore: "Explore", footerDest: "Popular destinations", footerContact: "Contact",
-    builtBy: "Designed & built by", portfolio: "Portfolio",
+    builtBy: "Designed & built by", portfolio: "Portfolio", skip: "Skip to content",
   },
 } as const;
 
@@ -163,6 +163,24 @@ function money(n: number, lang: Lang) {
 function num(s: string, lang: Lang) {
   return lang === "bn" ? s.replace(/[0-9]/g, (d) => bnDigits[Number(d)]) : s;
 }
+
+const CheckIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+);
+const StarIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+);
+const whyIcons = [
+  <svg key="a" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>,
+  <svg key="b" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /><path d="M2 21h20" /><path d="M8 7h2m-2 4h2m-2 4h2m4-8h0m0 4h0m0 4h0" /></svg>,
+  <svg key="c" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>,
+  <svg key="d" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4" /><path d="M4 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5" /><circle cx="16.5" cy="14.5" r="1.3" fill="currentColor" stroke="none" /></svg>,
+];
+const contactIcons = [
+  <svg key="a" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>,
+  <svg key="b" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" /></svg>,
+  <svg key="c" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4m8-4v4" /></svg>,
+];
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
@@ -236,7 +254,8 @@ export default function Home() {
   const navHrefs = ["#destinations", "#packages", "#itinerary", "#reviews", "#faq"];
 
   return (
-    <main>
+    <main className="premium-v2" data-design="premium-v2">
+      <a className="skip-link" href="#destinations">{t.skip}</a>
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
         <a className="logo" href="#top" onClick={() => setMenuOpen(false)} aria-label={`${t.brand} ${t.brandAccent}`}>
           <span className="logo-mark" aria-hidden="true">
@@ -263,7 +282,11 @@ export default function Home() {
             aria-pressed={theme === "dark"}
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
           >
-            {theme === "light" ? "🌙" : "☀️"}
+            {theme === "light" ? (
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            ) : (
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            )}
           </button>
           <a className="btn btn-primary btn-small header-book" href="#booking">{t.bookNow}</a>
           <button
@@ -295,7 +318,7 @@ export default function Home() {
             <a className="btn btn-light" href="#destinations">{t.explore}</a>
           </div>
           <ul className="trust-row">
-            {t.trust.map((x) => <li key={x}>✓ {x}</li>)}
+            {t.trust.map((x) => <li key={x}><CheckIcon />{x}</li>)}
           </ul>
           <dl className="hero-stats">
             {t.stats.map(([v, l]) => (
@@ -333,13 +356,13 @@ export default function Home() {
           <p className="no-result">{t.noResult}</p>
         ) : (
           <div className="card-grid">
-            {destinations.map((d) => (
-              <article className="dest-card reveal" key={d.img}>
+            {destinations.map((d, i) => (
+              <article className="dest-card reveal" key={d.img} style={{ transitionDelay: `${(i % 3) * 70}ms` }}>
                 <div className="dest-art">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={d.img} alt={d.alt} loading="lazy" />
                   <span className="dest-tag">{d.tag}</span>
-                  <span className="dest-rating">★ {num(d.rating, lang)}</span>
+                  <span className="dest-rating"><StarIcon />{num(d.rating, lang)}</span>
                 </div>
                 <div className="dest-body">
                   <h3>{d.name}</h3>
@@ -363,13 +386,13 @@ export default function Home() {
           <p>{t.packSub}</p>
         </div>
         <div className="card-grid">
-          {t.packages.map((p) => (
-            <article className={`pack-card reveal${"featured" in p && p.featured ? " featured" : ""}`} key={p.name}>
+          {t.packages.map((p, i) => (
+            <article className={`pack-card reveal${"featured" in p && p.featured ? " featured" : ""}`} key={p.name} style={{ transitionDelay: `${i * 70}ms` }}>
               {"featured" in p && p.featured && <span className="pack-badge">{t.popular}</span>}
               <h3>{p.name}</h3>
               <p className="pack-price">{money(p.price, lang)} <small>{p.unit}</small></p>
               <ul>
-                {p.features.map((f) => <li key={f}>{f}</li>)}
+                {p.features.map((f) => <li key={f}><CheckIcon /><span>{f}</span></li>)}
               </ul>
               <a className={`btn btn-block ${"featured" in p && p.featured ? "btn-primary" : "btn-ghost"}`} href="#booking">{t.bookNow}</a>
             </article>
@@ -391,8 +414,11 @@ export default function Home() {
           ))}
         </ol>
         <div className="why-grid">
-          {t.why.map(([h, p]) => (
-            <div className="reveal" key={h}><h3>{h}</h3><p>{p}</p></div>
+          {t.why.map(([h, p], i) => (
+            <div className="reveal" key={h} style={{ transitionDelay: `${i * 70}ms` }}>
+              <span className="why-icon">{whyIcons[i]}</span>
+              <h3>{h}</h3><p>{p}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -403,11 +429,11 @@ export default function Home() {
           <h2>{t.revTitle}</h2>
         </div>
         <div className="card-grid">
-          {t.reviews.map((r) => (
-            <blockquote className="review-card reveal" key={r.name}>
+          {t.reviews.map((r, i) => (
+            <blockquote className="review-card reveal" key={r.name} style={{ transitionDelay: `${i * 70}ms` }}>
               <p className="stars" aria-label="5 star rating">★★★★★</p>
               <p>“{r.text}”</p>
-              <footer><strong>{r.name}</strong><span>{r.place}</span></footer>
+              <footer><span className="review-avatar" aria-hidden="true">{r.name.charAt(0)}</span><span><strong>{r.name}</strong><span>{r.place}</span></span></footer>
             </blockquote>
           ))}
         </div>
@@ -419,7 +445,7 @@ export default function Home() {
           <h2>{t.bookTitle}</h2>
           <p>{t.bookSub}</p>
           <ul className="contact-list">
-            {t.contact.map((c) => <li key={c}>{c}</li>)}
+            {t.contact.map((c, i) => <li key={c}>{contactIcons[i]}<span>{c}</span></li>)}
           </ul>
         </div>
         <BookingForm lang={lang} />
@@ -487,7 +513,7 @@ export default function Home() {
           className="to-top" type="button" aria-label={t.toTop}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          ↑
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
         </button>
       )}
     </main>
